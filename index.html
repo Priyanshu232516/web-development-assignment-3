@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Our Site</title>
+    <!-- Using a professional font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Define colors based on the screenshots */
+        :root {
+            --color-dark-blue: #2C3E50;
+            --color-coral-red: #E74C3C;
+            --color-hero-blue: #34495E; /* Darker blue for background contrast */
+            --color-gold-yellow: #F39C12;
+            --color-mint-teal: #1ABC9C;
+            --color-white: #FFFFFF;
+            --color-text-light: #ecf0f1; /* Light gray for body text */
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: var(--color-dark-blue);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+            font-weight: 700;
+        }
+
+        /* ===================
+           1. Header/Navigation
+           =================== */
+        .header {
+            display: flex;
+            height: 80px;
+        }
+
+        .header-logo {
+            flex: 0 0 15%; /* Logo section takes up a small fixed width */
+            background-color: var(--color-dark-blue);
+            color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .header-nav {
+            flex: 1;
+            background-color: var(--color-coral-red);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 40px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 10px 0; /* Add padding for larger touch target */
+        }
+
+        .nav-links a:hover {
+            color: #bdc3c7; /* Lighter hover color */
+        }
+        
+        /* ===================
+           2. Hero Section
+           =================== */
+        .hero {
+            /* Mimic the blue earth/space image effect */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("https://placehold.co/1920x800/2980b9/ffffff?text=Blue+Earth+View+Background") no-repeat center center/cover;
+            background-color: var(--color-hero-blue); /* Fallback */
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            font-weight: 400;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ===================
+           3. About Section
+           =================== */
+        .about {
+            display: flex;
+            background-color: var(--color-dark-blue);
+            color: var(--color-text-light);
+            min-height: 450px;
+        }
+
+        .about-content {
+            flex: 1;
+            padding: 60px;
+        }
+
+        .about-content h2 {
+            font-size: 2.2rem;
+            color: var(--color-white);
+            margin-bottom: 25px;
+        }
+        
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            /* Placeholder for the laptop/desk image */
+            background: url("https://placehold.co/800x450/34495E/95a5a6?text=Coding+Desk+Image") no-repeat center center/cover;
+            min-height: 450px;
+        }
+
+        /* ===================
+           4. CTA/Offer Section
+           =================== */
+        .cta-section {
+            display: flex;
+            min-height: 300px;
+        }
+
+        .offer-box {
+            flex: 1;
+            background-color: var(--color-gold-yellow);
+            color: var(--color-dark-blue);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .offer-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--color-white);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .offer-box button {
+            background-color: var(--color-dark-blue);
+            color: var(--color-white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .offer-box button:hover {
+            background-color: #34495E;
+            transform: translateY(-2px);
+        }
+
+        .why-us-box {
+            flex: 1;
+            background-color: var(--color-mint-teal);
+            color: var(--color-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px 60px;
+        }
+
+        .why-us-box h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .why-us-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .why-us-box li {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 30px;
+            font-weight: 400;
+        }
+        
+        /* Checkmark icon using unicode character */
+        .why-us-box li:before {
+            content: '✓';
+            color: var(--color-dark-blue); 
+            font-weight: bold;
+            display: inline-block;
+            margin-right: 10px;
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        /* ===================
+           5. Responsiveness (Mobile First)
+           =================== */
+        @media (max-width: 1024px) {
+            .header-logo {
+                flex: 0 0 25%;
+            }
+            .header-nav {
+                padding-right: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                height: auto;
+            }
+            .header-logo {
+                flex: none;
+                width: 100%;
+                height: 60px;
+            }
+            .header-nav {
+                flex: none;
+                width: 100%;
+                height: auto;
+                justify-content: center;
+                padding: 10px 0;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .about, .cta-section {
+                flex-direction: column;
+            }
+            
+            .about-content {
+                padding: 40px;
+            }
+
+            .about-image {
+                min-height: 300px; /* Ensure image is visible on mobile */
+            }
+
+            .offer-box, .why-us-box {
+                min-height: 250px;
+                padding: 30px 40px;
+            }
+
+            .offer-box h3, .why-us-box h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER / NAVIGATION -->
+    <header class="header">
+        <div class="header-logo">
+            LOGO
+        </div>
+        <nav class="header-nav">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero" id="home">
+        <h1>Welcome to Our Site</h1>
+        <p>Discover amazing experiences</p>
+    </section>
+
+    <!-- 3. ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <h2>About Our Company</h2>
+            <p>We are dedicated to providing exceptional service and innovative solutions to meet your needs. Our team of experts works tirelessly to ensure customer satisfaction.</p>
+
+            <p>With years of experience in the industry, we've helped thousands of clients achieve their goals and transform their businesses.</p>
+            
+            <p>Our commitment to excellence and attention to detail sets us apart from the competition.</p>
+        </div>
+        <div class="about-image">
+            <!-- Image placeholder content -->
+        </div>
+    </section>
+
+    <!-- 4. CTA / OFFER SECTION -->
+    <section class="cta-section">
+        <div class="offer-box">
+            <h3>Special Offer!</h3>
+            <button>Get Started Today</button>
+        </div>
+        <div class="why-us-box">
+            <h3>Why Choose Us?</h3>
+            <ul>
+                <li>24/7 Customer Support</li>
+                <li>Industry Leading Experts</li>
+                <li>Satisfaction Guaranteed</li>
+            </ul>
+        </div>
+    </section>
+
+</body>
+</html>
